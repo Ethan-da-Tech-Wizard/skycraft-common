@@ -49,6 +49,15 @@ target_compile_features(
 		cxx_std_11
 )
 
+if(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
+	target_compile_options(
+		${PROJECT_NAME}
+		PRIVATE
+			-Wall
+			-Wextra
+	)
+endif()
+
 target_include_directories(
 	${PROJECT_NAME}
 	PUBLIC 

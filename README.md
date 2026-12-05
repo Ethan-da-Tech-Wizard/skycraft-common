@@ -1,11 +1,13 @@
 # Skycraft — Common Library Changes
 
+[![CI](https://github.com/Ethan-da-Tech-Wizard/skycraft-common/actions/workflows/ci.yml/badge.svg)](https://github.com/Ethan-da-Tech-Wizard/skycraft-common/actions/workflows/ci.yml)
+
 A modified copy of Ian Patterson’s common C++ utility library used by the local Skycraft/SKSE build.
 
 **Status:** Upstream-derived development library  
 **Built with:** C++, CMake
 
-[Project guide](docs/PROJECT_GUIDE.md) · [Every file explained](docs/FILE_GUIDE.md) · [Licenses and dependencies](docs/LICENSE_REVIEW.md)
+[Project guide](docs/PROJECT_GUIDE.md) · [Every file explained](docs/FILE_GUIDE.md) · [Licenses and dependencies](docs/LICENSE_REVIEW.md) · [Security policy](SECURITY.md)
 
 ## Start here
 

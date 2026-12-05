@@ -1,0 +1,48 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Run ITypes C++ regression tests
+        run: bash tests/run_itypes_tests.sh
+
+      - name: Verify Python helper syntax
+        run: python3 -m py_compile generate_cmake.py
+
+      - name: Verify CMake file manifests
+        run: |
+          python3 - <<'PY'
+          import pathlib, re, sys
+
+          root = pathlib.Path(".")
+          for manifest in ("cmake/headerlist.cmake", "cmake/sourcelist.cmake"):
+              text = (root / manifest).read_text(encoding="utf-8")
+              entries = re.findall(r"common/\S+", text)
+              assert entries, f"No entries found in {manifest}"
+              missing = [e for e in entries if not (root / e).is_file()]
+              if missing:
+                  print(f"Missing files listed in {manifest}: {missing}", file=sys.stderr)
+                  sys.exit(1)
+          print("CMake manifests verified.")
+          PY
+
+      - name: Check C++ sources for unsafe C API hazards
+        run: |
+          if grep -rnE '\b(system|popen|strcpy|sprintf|vsprintf|gets|strcat)\s*\(' common/ tests/; then
+            echo "Forbidden unsafe C API call detected." >&2
+            exit 1
+          fi
+          echo "Source hygiene check passed."
